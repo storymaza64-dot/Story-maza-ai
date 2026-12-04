@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>Story Maza AI — Long videos to shorts</title>
+<style>
+:root{--bg:#090914;--panel:#141426;--line:#292944;--muted:#a5a5bd;--purple:#8b5cf6;--pink:#ec4899}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#30205b 0%,var(--bg) 55%);color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:24px 16px 60px}.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.logo{font-weight:850;font-size:20px;letter-spacing:-.5px}.logo span{color:#b69aff}.pill{border:1px solid #42366c;border-radius:99px;padding:7px 11px;color:#d6c9ff;font-size:12px}
+.hero{text-align:center;max-width:720px;margin:0 auto 34px}.eyebrow{color:#c4b5fd;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(36px,8vw,64px);line-height:1.04;letter-spacing:-2px;margin:14px 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,#a78bfa,#f0abfc);-webkit-background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:16px;line-height:1.6;margin:0 auto;max-width:570px}
+.card{background:rgba(20,20,38,.92);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 22px 80px #0005}
+.upload{border:1.5px dashed #62518e;border-radius:16px;padding:30px 16px;text-align:center;background:#17152b}
+.upload .icon{font-size:38px}.upload h2{font-size:18px;margin:10px 0 6px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+button,.button{border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font-weight:750;font-size:14px;cursor:pointer;display:inline-block;text-decoration:none}
+button:disabled{opacity:.45;cursor:not-allowed}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+label{display:block;color:#d9d7e8;font-size:13px;margin-bottom:7px}select,input{width:100%;background:#0d0d1b;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.fileinfo{margin-top:12px;color:#c4b5fd;font-size:13px;word-break:break-word}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.secondary{background:#292443;border:1px solid #514477}
+.notice{margin-top:18px;padding:13px;border-radius:12px;background:#201b36;color:#d8d0f5;font-size:13px;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.step{background:#111120;border:1px solid var(--line);border-radius:15px;padding:16px}.num{color:#b69aff;font-weight:800;font-size:12px}.step b{display:block;margin:8px 0 5px}.step p{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+footer{text-align:center;color:#77778e;font-size:12px;margin-top:36px}
+@media(max-width:620px){.controls,.steps{grid-template-columns:1fr}.card{padding:15px}.nav{margin-bottom:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><div class="logo">✦ STORY <span>MAZA AI</span></div><div class="pill">FREE STARTER</div></nav>
+  <header class="hero">
+    <div class="eyebrow">AI VIDEO REPURPOSING</div>
+    <h1>One long video.<br><em>Many short stories.</em></h1>
+    <p class="sub">Turn long videos into vertical clips with AI-selected highlights, subtitles and social-ready framing.</p>
+  </header>
+  <main class="card">
+    <div class="upload">
+      <div class="icon">☁️</div>
+      <h2>Choose your long video</h2>
+      <p class="muted">Select an MP4, MOV or other video from your iPhone.</p>
+      <input id="video" type="file" accept="video/*" style="max-width:100%;margin-top:12px">
+      <div class="fileinfo" id="fileinfo">No video selected</div>
+    </div>
+    <div class="controls">
+      <div><label for="count">Number of clips</label><select id="count"><option>3</option><option selected>5</option><option>8</option></select></div>
+      <div><label for="length">Clip length</label><select id="length"><option value="30">Up to 30 seconds</option><option value="45" selected>Up to 45 seconds</option><option value="60">Up to 60 seconds</option></select></div>
+    </div>
+    <div class="actions">
+      <a class="button" href="colab/Story_Maza_AI_Clipper.ipynb" download>Get free AI clipper notebook</a>
+      <button class="secondary" id="clear" type="button">Clear selection</button>
+    </div>
+    <div class="notice"><b>How processing works:</b> This starter website is the mobile front end. For free AI processing, open the included Google Colab notebook, upload the same video there, and run its cells. Your generated clips will be downloadable as a ZIP. This version does not upload or process your video from this page yet.</div>
+  </main>
+  <section class="steps">
+    <div class="step"><span class="num">STEP 01</span><b>Upload video</b><p>Choose a video from your iPhone or Files app.</p></div>
+    <div class="step"><span class="num">STEP 02</span><b>AI finds moments</b><p>Whisper transcribes speech; a highlight scorer selects promising sections.</p></div>
+    <div class="step"><span class="num">STEP 03</span><b>Export shorts</b><p>FFmpeg crops to vertical 9:16 and burns in subtitles.</p></div>
+  </section>
+  <footer>Story Maza AI · Independent starter project · Use videos you own or have permission to edit.</footer>
+</div>
+<script>
+const input=document.getElementById('video'),info=document.getElementById('fileinfo');
+input.addEventListener('change',()=>{const f=input.files[0];info.textContent=f?`${f.name} · ${(f.size/1024/1024).toFixed(1)} MB`:'No video selected';});
+document.getElementById('clear').addEventListener('click',()=>{input.value='';info.textContent='No video selected';});
+</script>
+</body></html>
